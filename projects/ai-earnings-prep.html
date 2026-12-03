@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; frame-src https://open.spotify.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Workflows for Earnings Prep — Eric Wagner</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../typography.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-size: var(--text-base);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    /* ── Header ── */
+    header {
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 400;
+      color: var(--color-ink);
+      text-decoration: none;
+      margin-bottom: var(--space-xl);
+      border-bottom: 1.5px solid var(--color-rule);
+      padding-bottom: 1px;
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+
+    .back-link:hover { border-color: var(--accent2); }
+    .back-link svg { width: 12px; height: 12px; transition: transform var(--dur-short) var(--ease-out); }
+    .back-link:hover svg { transform: translate(-3px, -3px); }
+
+    header h1 {
+      margin-bottom: var(--space-md);
+    }
+    /* ── Thumbnail ── */
+    .thumbnail {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 0 0 var(--space-xl);
+      background: var(--color-paper-2);
+    }
+
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── Case study body ── */
+    .case-study {
+      max-width: 640px;
+    }
+
+    .case-study section {
+      margin-bottom: var(--space-xl);
+    }
+
+    .case-study h2 {
+      margin-bottom: var(--space-sm);
+    }
+
+    .case-study h3 {
+      margin-bottom: var(--space-xs);
+      margin-top: var(--space-lg);
+    }
+
+    .case-study h2 + h3 { margin-top: 0; }
+
+    .case-study p {
+      margin-bottom: var(--space-sm);
+    }
+
+    .case-study p:last-child { margin-bottom: 0; }
+
+    .findings { padding-left: var(--space-md); }
+    .findings li { margin-bottom: var(--space-xs); }
+
+    .assumptions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .assumptions > div {
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+    }
+    .case-study .assumptions p { margin-bottom: var(--space-2xs); }
+    .case-study .assumptions .assumption { font-weight: 500; color: var(--color-ink); }
+    @media (max-width: 600px) { .assumptions { grid-template-columns: 1fr; } }
+
+    /* ── Solution images ── */
+    .solution-image {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: var(--space-md) 0 var(--space-lg);
+      background: var(--color-paper-2);
+    }
+
+    .solution-image img,
+    .solution-image video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── Quotes ── */
+    .quotes {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    blockquote {
+      background: var(--color-paper-2);
+      border-left: 3px solid var(--accent2);
+      padding: var(--space-md);
+    }
+
+    .case-study blockquote p {
+      font-size: var(--text-base);
+      color: var(--color-muted);
+      line-height: 1.65;
+      margin-bottom: var(--space-2xs);
+    }
+
+    blockquote cite {
+      font-size: var(--text-sm);
+      color: var(--color-neutral);
+      font-style: normal;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: var(--space-2xl);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: flex;
+      gap: var(--space-md);
+      border-top: 1px solid var(--color-rule);
+    }
+
+    footer a {
+      font-size: var(--text-sm);
+      color: var(--color-neutral);
+      text-decoration: none;
+      transition: color var(--dur-short) var(--ease-out);
+    }
+
+    footer a:hover { color: var(--color-ink); }
+
+    @media (max-width: 600px) {
+      header { padding: var(--space-xl) 0 var(--space-lg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <a class="back-link" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 19L5 5M5 5H16M5 5V16"></path></svg> Eric Wagner</a>
+    <h1>Creating 0-to-1 AI Tools in Regulated Finance</h1>
+    <p class="meta">Workiva • AI Workflow • 2026</p>
+  </header>
+
+  <div class="thumbnail">
+    <img src="../assets/images/placeholder-lock.svg" alt="" />
+  </div>
+
+  <div class="case-study">
+
+    <section>
+      <h2>Background</h2>
+      <p>Over five months, I led design for three AI workflows that help finance teams prepare for quarterly earnings calls. I worked with a product manager, a small group of ML engineers, and a UX researcher.</p>
+      <p>My role: design lead from concept to early access</p>
+    </section>
+
+    <section>
+      <h2>Analysts ask the same questions, but teams start over every time</h2>
+      <p>Every quarter, public companies hold an earnings call to share their results. Before each call, the finance team anticipates the questions analysts will ask and prepares the CEO and CFO with answers containing current-quarter figures.</p>
+      <div class="solution-image" style="aspect-ratio: 2000 / 1017;">
+        <img src="../assets/images/workiva-ai-earnings/earnings-call-qa-excerpt.webp" alt="Earnings call transcript excerpt: an analyst asks about calculated billings growth and the CFO explains the factors behind it" loading="lazy" decoding="async" width="2000" height="1017" />
+      </div>
+      <p>This takes 12 to 20 hours of pulling together financial figures and past earnings transcripts, even though analysts typically ask the same questions 75% of the time.</p>
+      <p>We built a way to automate that.</p>
+
+      <h3>Why now?</h3>
+      <ol class="findings">
+        <li>AI can now search years of past transcripts and filings and create drafts from them.</li>
+        <li>Our platform already had features for reviews and approvals, and the ability to link data points back to their sources.</li>
+      </ol>
+
+    </section>
+
+    <section>
+      <h2>The problem</h2>
+      <p>Customers were putting unreleased financial data into tools like ChatGPT, which posed a serious compliance risk. Our customer conference was five months away, and we had to demo something customers could use. So we got started quickly.</p>
+
+      <h3>Success measures</h3>
+      <ol class="findings">
+        <li>Cut the first draft from about three days to under four hours.</li>
+        <li>Surface at least 90% of the questions analysts asked in the prior two quarters.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>We had the wrong user</h2>
+      <p>We ran workshops with our customer advisory board and challenged two of our assumptions.</p>
+      <div class="assumptions">
+        <div>
+          <p class="assumption">We assumed users could take last quarter's script and roll it forward.</p>
+          <p>But the data lived in disparate systems.</p>
+        </div>
+        <div>
+          <p class="assumption">We assumed the user was the CFO.</p>
+          <p>But operators under the CFO prepare everything they read.</p>
+        </div>
+      </div>
+      <p>This changed product direction from generating a polished document to a working draft operators can edit and get sign-off on.</p>
+    </section>
+
+    <section>
+      <h2>Building my own prototyping tool</h2>
+      <p>As I iterated on the back and forth between users and the agent, I found that Figma and AI coding tools were too heavy for writing and editing a turn-based conversation. After confirming this pain with other designers in the org, I built a small tool called the Agent Conversation Builder.</p>
+      <div class="solution-image" style="aspect-ratio: 1600 / 894;">
+        <video src="../assets/images/workiva-ai-earnings/agent-conversation-builder.mp4" poster="../assets/images/workiva-ai-earnings/agent-conversation-builder-poster.webp" controls muted playsinline preload="metadata" aria-label="Demo of the Agent Conversation Builder"></video>
+      </div>
+      <p>This allowed me to edit the copy and have updates carry through the whole conversation, account for branching paths, and preview the experience as a user would see it. I demoed this process and the tool to our Product and UX Communities of Practice.</p>
+    </section>
+
+    <section>
+      <h2>The solution: an AI-generated Q&amp;A prep document</h2>
+      <p>The user points an agent in a side panel at their source documents. After some back and forth, the agent creates a Q&amp;A prep document in their workspace. It shows the 20 questions analysts are most likely to ask, along with the analyst's name, the rationale for each question, a suggested response, supporting data, and citations.</p>
+      <div class="solution-image" style="aspect-ratio: 1600 / 894;">
+        <video src="../assets/images/workiva-ai-earnings/qa-prep-demo.mp4" poster="../assets/images/workiva-ai-earnings/qa-prep-demo-poster.webp" controls muted playsinline preload="metadata" aria-label="Demo of the AI Q&amp;A prep workflow"></video>
+      </div>
+    </section>
+
+    <section>
+      <h2>Making AI-generated documents look trustworthy</h2>
+      <p>The first documents our agents generated were a wall of 12-point Arial. They were hard to scan and hard to trust.</p>
+      <div class="solution-image" style="aspect-ratio: 1094 / 708;">
+        <img src="../assets/images/workiva-ai-earnings/unstyled-qa-output.webp" alt="Early unstyled agent output: a Q&amp;A prep entry about subscription revenue growth rendered as dense plain text with no visual hierarchy" loading="lazy" decoding="async" width="1094" height="708" />
+      </div>
+      <h3>Writing the design rules</h3>
+      <p>I wrote one shared style guide so the documents from all three AI workflows looked the same.</p>
+      <div class="solution-image" style="aspect-ratio: 912 / 684;">
+        <video src="../assets/images/workiva-ai-earnings/style-guide-scroll.mp4" poster="../assets/images/workiva-ai-earnings/style-guide-scroll-poster.webp" controls muted playsinline preload="metadata" aria-label="Scrolling through the shared style guide for AI-generated documents"></video>
+      </div>
+
+      <h3>Finding where the rules got lost</h3>
+      <p>I was having a hard time getting our agents to consistently apply the design rules to the documents they generated. So I isolated the problem and discovered that the design rules were getting lost during agent handoffs.</p>
+      <div class="solution-image" style="aspect-ratio: 1905 / 1320;">
+        <img src="../assets/images/workiva-ai-earnings/multi-agent-workflow-graph.webp" alt="Multi-agent workflow graph for earnings Q&amp;A prep: an orchestrator hands work to search, document retrieval, data provenance, document author and tasking agents" loading="lazy" decoding="async" width="1905" height="1320" />
+      </div>
+
+      <h3>The fix</h3>
+      <ol class="findings">
+        <li>Styling rules now live in the handoff message instead of the system prompt, so they are applied consistently every time.</li>
+        <li>Engineers started logging what gets passed between agents to avoid future issues.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Building trust into the experience</h2>
+      <p>Each workflow flagged AI content differently, with different tags and different words.</p>
+      <div class="solution-image" style="aspect-ratio: 1484 / 980;">
+        <img src="../assets/images/workiva-ai-earnings/inconsistent-ai-flags.webp" alt="Generated Q&amp;A document with inconsistent AI labels underlined in red: AI-ASSESSED, AI-DRAFTED, AI-GENERATED and AI-DRAFTED requires IR review" loading="lazy" decoding="async" width="1484" height="980" />
+      </div>
+      <p>I proposed a consistent approach using existing and new features:</p>
+      <ol class="findings">
+        <li>Changes the AI makes show as tracked changes.</li>
+        <li>When the AI is uncertain, it doesn't estimate. It leaves a comment.</li>
+        <li>A confidence indicator sits with each question.</li>
+      </ol>
+      <p>I handed this to the AI trust design team, who are building the first feature from it: a dialog that explains "why this answer" for AI-generated content.</p>
+      <div class="solution-image" style="aspect-ratio: 1600 / 906;">
+        <video src="../assets/images/workiva-ai-earnings/trust-pattern-demo.mp4" poster="../assets/images/workiva-ai-earnings/trust-pattern-demo-poster.webp" controls muted playsinline preload="metadata" aria-label="Demo of the trust pattern for AI-generated content"></video>
+      </div>
+    </section>
+
+    <section>
+      <h2>Outcomes</h2>
+      <p>It's early days. Repeat usage takes at least two earnings cycles to measure. Still, we released all three workflows to ten customers in an early access program.</p>
+      <p>Feedback shows runs take longer than expected and the analysis is too general. But the multi-agent system works, and it produces documents customers can actually use.</p>
+      <p>Toward the end of the project, we pivoted. Instead of standalone workflows, these are being rebuilt as core features of our newest product, a customer-facing AI agent builder.</p>
+    </section>
+
+    <section>
+      <h2>Reflections</h2>
+      <p>My impact came from documenting my judgment in the form of a style guide, so the models could apply it without me.</p>
+    </section>
+
+  </div>
+
+  <footer>
+    <a href="mailto:ericjwag@gmail.com">Email</a>
+    <a href="https://github.com/ericjwagner" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/ericjwagner/" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+</div>
+
+</body>
+</html>
