@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; frame-src https://open.spotify.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>I automated saving my kid's daycare photos — Eric Wagner</title>
+  <title>I automated saving my kid's daycare photos | Eric Wagner</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,8 +86,6 @@
     <p class="meta">Side project / September 2026</p>
   </header>
 
-  <p class="intro-line">I went from being constantly annoyed by bad software design to solving it myself, shipping a working, tested, automated tool in one evening.</p>
-
   <div class="thumbnail">
     <img src="../assets/images/tadpoles-sync/social-preview.webp" alt="Tadpoles Sync project preview" fetchpriority="high" width="1280" height="640" />
   </div>
@@ -95,22 +93,13 @@
   <div class="case-study">
 
     <section>
-      <h3>I can't unsee bad UX</h3>
-      <p>As a product designer, bad UX pains me to my core. I can't unsee or un-experience the sea of mediocre apps and sites I have used. But until recently, I didn't have the time or skill to ship these improvements myself.</p>
+      <p>My son's daycare posts photos to an app called <a href="https://www.tadpoles.com/" target="_blank" rel="noopener">Tadpoles</a>. Each week I get dozens of photos dumped into a single feed. Tadpoles only lets you download one photo at a time, but I wanted his photos saved to my Google Photos automatically, without manual downloading.</p>
     </section>
 
     <section>
-      <h3>No bulk download and dozens of precious photos per week</h3>
-      <p>My son's daycare posts photos to an app called <a href="https://www.tadpoles.com/" target="_blank" rel="noopener">Tadpoles</a>. Each week I get dozens of photos dumped into a single feed. Tadpoles only lets you download one photo at a time, so I wanted his photos pulled out and saved to my Google Photos automatically, without manual downloading.</p>
-      <p>Six months ago, this idea would have been a nonstarter. I wouldn't have known where to even begin.</p>
-    </section>
-
-    <section>
-      <h3>I shipped an automation pipeline</h3>
-      <p>This time I built it. I just started, and the requirements revealed themselves one at a time: an undocumented API, OAuth tokens to manage, a face-detection model to filter out group photos, a weekly cron job, tests to prove the filter worked.</p>
-      <p>Claude Code wrote the code. I directed it and checked the results against what I actually needed. The final version logs into Tadpoles through an <a href="https://github.com/tylerhall/tadpoles-api" target="_blank" rel="noopener">unofficial reverse-engineered API</a>, runs an OpenCV face detector tuned against real test photos, and uploads matches to Google Photos every Sunday with no manual step.</p>
+      <h3>How I did it</h3>
+      <p>Every Sunday, a GitHub Action logs into Tadpoles through an <a href="https://github.com/tylerhall/tadpoles-api" target="_blank" rel="noopener">unofficial, reverse-engineered API</a>. It pulls the past 8 days of posts tagged with my child's name. Then, it runs OpenCV's YuNet face detector and keeps only photos with exactly one detected face, so group shots are dropped. Videos are always kept because they can't be face-counted the same way. The photos get uploaded to Google Photos, and a dedup log skips duplicates.</p>
       <p>Check it here: <a href="https://github.com/ericjwagner/tadpoles" target="_blank" rel="noopener">github.com/ericjwagner/tadpoles</a>.</p>
-      <p>I'm not a software engineer (but wish I was). I used to be limited by how much Python I knew (aka none at all). Now, instead of venting to my wife about bad software, I can just fix it myself in a few hours.</p>
     </section>
 
   </div>
