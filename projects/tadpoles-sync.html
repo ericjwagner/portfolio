@@ -98,7 +98,7 @@
 
     <section>
       <h3>How I did it</h3>
-      <p>Every Sunday, a GitHub Action logs into Tadpoles through an <a href="https://github.com/tylerhall/tadpoles-api" target="_blank" rel="noopener">unofficial, reverse-engineered API</a>. It pulls the past 8 days of posts tagged with my child's name. Then, it runs OpenCV's YuNet face detector and keeps only photos with exactly one detected face, so group shots are dropped. Videos are always kept because they can't be face-counted the same way. The photos get uploaded to Google Photos, and a dedup log skips duplicates.</p>
+      <p>Every Sunday, a GitHub Action logs into Tadpoles through an <a href="https://github.com/tylerhall/tadpoles-api" target="_blank" rel="noopener">unofficial, reverse-engineered API</a>. It pulls the past 8 days of posts tagged with my child's name. Then, it runs OpenCV's YuNet face detector and keeps only photos with exactly one face detected, so group shots are not included. Videos are always kept because they can't be face-counted the same way. The photos get uploaded to Google Photos, and a dedup log skips duplicates.</p>
       <p>Check it here: <a href="https://github.com/ericjwagner/tadpoles" target="_blank" rel="noopener">github.com/ericjwagner/tadpoles</a>.</p>
     </section>
 
