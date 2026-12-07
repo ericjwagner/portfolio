@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2FKXsNO9VB4iAXpFl5+y0vlpPeaU0JzqaXHxB/RKJDw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; frame-src https://open.spotify.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jq+jOpJ8m1M9NKqG4hEFs7adHLTiqHK78patu3GAwz4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; frame-src https://open.spotify.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Well-being Dashboard Redesign | Eric Wagner</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -463,10 +463,14 @@
     var range = slider.querySelector('.ba-range');
     var clipLayer = slider.querySelector('.ba-layer-clip');
     var handle = slider.querySelector('.ba-handle');
+    var tagBefore = slider.querySelector('.ba-tag-before');
+    var tagAfter = slider.querySelector('.ba-tag-after');
 
     function update(value) {
       clipLayer.style.clipPath = 'inset(0 calc(100% - ' + value + '%) 0 0)';
       handle.style.left = value + '%';
+      if (tagBefore) tagBefore.style.opacity = value < 15 ? 0 : 1;
+      if (tagAfter) tagAfter.style.opacity = value > 85 ? 0 : 1;
     }
 
     range.addEventListener('input', function () {
