@@ -391,8 +391,8 @@
       border: 1px solid var(--fig-blue);
       background: rgb(13 153 255 / 0.08);
       clip-path: inset(0 100% 100% 0);
-      animation: fig-drag 1.1s cubic-bezier(.45,.05,.35,1) 0.9s forwards,
-                 fig-fill-out 0.25s ease 2s forwards;
+      animation: fig-drag 1.1s cubic-bezier(.45,.05,.35,1) 1.4s forwards,
+                 fig-fill-out 0.25s ease 2.5s forwards;
     }
     .fig-handle {
       position: absolute;
@@ -400,7 +400,7 @@
       background: #fff;
       border: 1px solid var(--fig-blue);
       opacity: 0;
-      animation: fig-in 0.15s ease 2s forwards;
+      animation: fig-in 0.15s ease 2.5s forwards;
     }
     .fig-handle.tl { top: -3.5px; left: -3.5px; }
     .fig-handle.tr { top: -3.5px; right: -3.5px; }
@@ -412,9 +412,9 @@
       width: 28px; height: 28px;
       margin: -4px 0 0 -4px;
       opacity: 0;
-      animation: fig-cursor-in 0.3s ease 0.5s forwards,
-                 fig-cursor-drag 1.1s cubic-bezier(.45,.05,.35,1) 0.9s forwards,
-                 fig-cursor-out 0.4s ease 2.6s forwards;
+      animation: fig-cursor-in 0.3s ease 1s forwards,
+                 fig-cursor-drag 1.1s cubic-bezier(.45,.05,.35,1) 1.4s forwards,
+                 fig-cursor-out 0.4s ease 3.1s forwards;
     }
     @keyframes fig-drag { to { clip-path: inset(0 0 0 0); } }
     @keyframes fig-fill-out { to { background: transparent; } }
