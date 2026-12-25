@@ -200,7 +200,8 @@
     <section>
       <h2>Background</h2>
       <p>Over five months, I led design for three AI workflows that help finance teams prepare for quarterly earnings calls. I worked with a product manager, a small group of ML engineers, and a UX researcher.</p>
-      <p>My role: design lead from concept to early access</p>
+      <p>My role: design lead from concept to launch</p>
+      <p>Shipped three AI workflows that became the default templates in our customer-facing agent builder.</p>
     </section>
 
     <section>
@@ -211,18 +212,17 @@
       </div>
       <p>Pulling together financial figures and past earnings transcripts takes 12 to 20 hours over several days, even though analysts typically ask the same questions 75% of the time.</p>
       <p>We built a way to automate that.</p>
-
-      <h3>Why now?</h3>
-      <ol class="findings">
-        <li>AI can now search years of past transcripts and filings and create drafts from them.</li>
-        <li>Our platform already had features for reviews and approvals, and the ability to link data points back to their sources.</li>
-      </ol>
-
     </section>
 
     <section>
       <h2>The problem</h2>
-      <p>Customers were putting unreleased financial data into tools like ChatGPT, which posed a serious compliance risk. Our customer conference was five months away, and we had to demo something customers could use. So we got started quickly.</p>
+      <p>Customers were putting unreleased financial data into tools like ChatGPT, which posed a serious compliance risk.</p>
+      <p>Plus, the timing was right:</p>
+      <ol class="findings">
+        <li>AI could now search years of past transcripts and filings and create drafts from them.</li>
+        <li>Our platform already had reviews, approvals, and the ability to link data points back to their sources.</li>
+      </ol>
+      <p>We were on a time crunch. Our customer conference was five months away, and we could only demo something customers could use.</p>
 
       <h3>Success measures</h3>
       <ol class="findings">
@@ -241,7 +241,7 @@
         </div>
         <div>
           <p class="assumption">We assumed the user was the CFO.</p>
-          <p>But operators under the CFO prepare everything they read.</p>
+          <p>But it's the operators under the CFO who prepare everything they read.</p>
         </div>
       </div>
       <p>This changed product direction from generating a polished document to generating a working draft operators can edit and get sign-off on.</p>
@@ -249,11 +249,11 @@
 
     <section>
       <h2>Building my own prototyping tool</h2>
-      <p>As I iterated on the back and forth between users and the agent, I found that Figma and AI coding tools were too heavy for writing and editing a turn-based conversation. After confirming this pain with other designers in the org, I built a small tool called the Agent Conversation Builder.</p>
+      <p>As I iterated on the back and forth between users and the agent, I found that Figma and AI coding tools were too heavy for writing and editing a turn-based conversation. After confirming this pain with other designers in the org, I built a lightweight tool called the Agent Conversation Builder.</p>
       <div class="solution-image" style="aspect-ratio: 1600 / 894;">
         <video src="../assets/images/workiva-ai-earnings/agent-conversation-builder.mp4" poster="../assets/images/workiva-ai-earnings/agent-conversation-builder-poster.webp" controls muted playsinline preload="metadata" aria-label="Demo of the Agent Conversation Builder"></video>
       </div>
-      <p>This allowed me to edit the copy and have updates carry through the whole conversation, account for branching paths, and preview the experience as a user would see it. I demoed this process and the tool to our Product and UX Communities of Practice.</p>
+      <p>Now I could edit the content of the agent responses and have those changes carry through the rest of the conversation. It featured branching conversation paths and let me preview the experience as a user would see it. I demoed this process and the tool to our Product and UX Communities of Practice.</p>
     </section>
 
     <section>
@@ -309,9 +309,9 @@
 
     <section>
       <h2>Outcomes</h2>
-      <p>It's early days. Repeat usage takes at least two earnings cycles to measure. Still, we released all three workflows to ten customers in an early access program.</p>
+      <p>It's early days. Repeat usage takes at least two earnings cycles to measure. Still, we released all three workflows to ten customers in an early access program, and they've since fully shipped.</p>
       <p>Feedback shows runs take longer than expected and the analysis is too general. But the multi-agent system works, and it produces documents customers can actually use.</p>
-      <p>Toward the end of the project, we pivoted. Instead of standalone workflows, these are being rebuilt as core features of our newest product, a customer-facing AI agent builder.</p>
+      <p>We then moved the workflows into our agent builder as its default templates, so they became a starting point for customers' own workflows.</p>
     </section>
 
     <section>
